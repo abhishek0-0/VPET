@@ -1,0 +1,112 @@
+/* DisguiseEditor.css */
+
+.disguise-editor-container {
+    position: relative;       /* needed for banner */
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  /* 1) Top banner */
+  .disguise-editor-container::before {
+    content: "Disguise Your Agent";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    background: #753030;      /* deep red */
+    color: #eee9e9;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px 0;
+    z-index: 10;
+  }
+  
+  /* push everything down below banner */
+  .disguise-editor-container > .left-panel,
+  .disguise-editor-container > .right-panel {
+    margin-top: 56px;         /* banner height + a bit */
+  }
+  
+  /* left image panel (unchanged) */
+  .left-panel {
+    width: 600px;
+    flex-shrink: 0;
+    background: #3f3d3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* right controls panel */
+  .right-panel {
+    flex: 1;
+    padding: 32px 24px;
+    background: #141414;
+    color: hsl(0, 6%, 55%);
+    overflow-y: auto;
+  
+    border-left: 4px solid #333;
+    box-shadow: -4px 0 8px rgba(0,0,0,0.5);
+  }
+  
+  /* Headline */
+  .right-panel h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  
+  /* 2) Grouped effects rows */
+  .effect-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  
+  .effect-row label {
+    width: 50%;              /* two items per row */
+    margin: 0.5rem 0;
+    font-size: 1.9rem;
+  }
+  
+  /* checkbox spacing */
+  .effect-row input[type="checkbox"] {
+    margin-right: 0.5rem;
+  }
+  
+  /* info buttons under each row, optional */
+  .effect-row button {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.5em 1em;
+    cursor: pointer;
+  }
+  
+  /* constrain any other elements */
+  .disguise-editor-container > * {
+    box-sizing: border-box;
+  }
+  
+  .doppelganger-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow-y: auto;
+    max-height: auto;
+  }
+  
+
+  .disguise-wrapper {
+    width: 100vw;
+     height: auto; 
+    background-color: #000; /* or any backdrop color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;}
+   

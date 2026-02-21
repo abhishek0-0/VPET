@@ -1,0 +1,147 @@
+/* DisguiseEditor.css (Production-Ready Version) */
+
+/* 1. Define global settings & custom properties on the root.
+  This makes the design system consistent and easy to change.
+*/
+:root {
+  --banner-height: 56px; /* A single source of truth for the banner's height */
+  --panel-gap: 1rem; /* Consistent spacing */
+  --color-primary: #753030; /* Deep red */
+  --color-text-light: #eee9e9;
+  --color-bg-dark: #141414;
+  --color-bg-medium: #3f3d3d;
+  --color-border: #333;
+}
+
+/* 2. Global box-sizing for more predictable layouts. */
+* {
+  box-sizing: border-box;
+}
+
+/*
+  The main wrapper for the component.
+  Using min-height instead of height allows the container to grow if needed,
+  preventing content from being cut off.
+*/
+.disguise-wrapper {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--panel-gap);
+}
+
+.disguise-editor-container {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1400px; /* Optional: Add a max-width for very large screens */
+  height: calc(100vh - 2 * var(--panel-gap)); /* Adjust height based on padding */
+  overflow: hidden;
+  border-radius: 8px; /* Softer edges */
+}
+
+/* Top banner using the CSS variable */
+.disguise-editor-container::before {
+  content: "Disguise Your Agent";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--banner-height); /* Use the variable */
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex; /* Use flex for easy centering */
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Push everything down using the variable */
+.left-panel,
+.right-panel {
+  margin-top: var(--banner-height); /* Use the variable */
+  height: calc(100% - var(--banner-height)); /* Ensure panels fill remaining space */
+}
+
+/* Left image panel */
+.left-panel {
+  width: 600px;
+  flex-shrink: 0; /* Prevents this panel from shrinking */
+  background: var(--color-bg-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right controls panel */
+.right-panel {
+  flex-grow: 1; /* Allows this panel to take up remaining space */
+  padding: 2rem 1.5rem;
+  background: var(--color-bg-dark);
+  color: hsl(0, 0%, 80%);
+  overflow-y: auto; /* Allows only this panel to scroll */
+  border-left: 4px solid var(--color-border);
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Headline styling */
+.right-panel h2,
+.MuiTypography-h5 { /* Target the MUI component class as well */
+  margin-top: 0;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.doppelganger-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 200px; /* Give a max-height to prevent it from taking too much space */
+  overflow-y: auto;
+  padding: 8px;
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+
+/* ==============================================
+  RESPONSIVENESS (The most important addition)
+  ==============================================
+  This media query applies when the screen is 1024px wide or less.
+*/
+@media (max-width: 1024px) {
+  .disguise-editor-container {
+    flex-direction: column; /* Stack panels vertically */
+    height: auto; /* Allow height to be determined by content */
+    max-height: calc(100vh - 2 * var(--panel-gap));
+    overflow-y: auto; /* Allow the whole container to scroll if needed */
+  }
+
+  .left-panel {
+    width: 100%; /* Take up the full width */
+    height: auto; /* Adjust height automatically */
+    /* Ensure the canvas inside scales nicely */
+    aspect-ratio: 1 / 1; /* Maintain a square shape */
+    max-width: 600px; /* Don't get bigger than the image */
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Make the canvas element scale with its container */
+  .left-panel > div,
+  .left-panel canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .right-panel {
+    width: 100%;
+    border-left: none; /* Remove border when stacked */
+    border-top: 4px solid var(--color-border);
+  }
+}

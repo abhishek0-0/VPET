@@ -1,0 +1,42 @@
+/*
+  This wrapper class uses the same flex properties as disguise-wrapper
+  to ensure the component is perfectly centered on the screen.
+*/
+.encryption-wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    background-color: #000; /* Uses black backdrop consistent with the rest of the app */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--panel-gap);
+    text-align: center;
+  }
+  
+  /*
+    The main container for the content, styled like a modal card.
+  */
+  .encryption-container {
+    background-color: var(--color-bg-dark) !important; /* Use dark background from root variables */
+    color: var(--color-text-light) !important; /* Use light text color */
+    padding: 2.5rem;
+    border-radius: 12px !important;
+    border: 1px solid var(--color-border);
+    max-width: 700px;
+    width: 100%;
+    
+    /* Adds a subtle animation for appearing on screen */
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
